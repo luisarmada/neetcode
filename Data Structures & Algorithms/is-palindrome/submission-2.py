@@ -1,0 +1,23 @@
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        
+        lptr = 0
+        rptr = len(s) - 1
+
+        sc = s.casefold()
+
+        while lptr < rptr:
+
+            while not sc[lptr].isalnum() and lptr < rptr:
+                lptr += 1
+            
+            while not sc[rptr].isalnum() and lptr < rptr:
+                rptr -= 1
+            
+            if sc[lptr] != sc[rptr]:
+                return False
+            
+            lptr += 1
+            rptr -= 1
+        
+        return True
